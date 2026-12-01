@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Location | SheSafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">SheSafe</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="emergency.html">Emergency SOS</a>
+        <a href="location.html">Live Location</a>
+        <a href="helplines.html">Helplines</a>
+    </nav>
+</header>
+
+<section class="quote-section">
+    <h1>Live Location</h1>
+    <p>Know your location and share it with someone you trust.</p>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h2>Your GPS Location</h2>
+        <p id="status">Location tracking is stopped.</p>
+
+        <h3 id="coordinates" style="margin:20px 0;">
+            Latitude: -- <br>
+            Longitude: --
+        </h3>
+
+        <p id="updated"></p>
+
+        <button class="hero-button" id="startButton">
+            Start Location
+        </button>
+
+        <button class="hero-button" id="stopButton"
+            style="margin:10px; background:#555;">
+            Stop Location
+        </button>
+
+        <p style="margin-top:25px;">
+            <a id="mapLink" href="#" target="_blank">
+                Open Location in Google Maps
+            </a>
+        </p>
+
+        <button class="hero-button" id="shareButton"
+            style="margin-top:20px;">
+            Share on WhatsApp
+        </button>
+
+        <p style="margin-top:25px; font-size:13px;">
+            Your location is accessed only after you allow browser permission.
+            Stop tracking whenever you want.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>SheSafe | Women's Safety & Empowerment</p>
+    <p>Your Safety, Our Priority 💜</p>
+</footer>
+
+<script>
+let watchId = null;
+let latestLocation = null;
+
+const statusText = document.getElementById("status");
+const coordinates = document.getElementById("coordinates");
+const updated = document.getElementById("updated");
+const mapLink = document.getElementById("mapLink");
+
+document.getElementById("startButton").addEventListener("click", function () {
+    if (!navigator.geolocation) {
+        statusText.textContent = "Geolocation is not supported by this browser.";
+        return;
+    }
+
+    if (watchId !== null) {
+        return;
+    }
+
+    statusText.textContent = "Requesting location permission...";
+
+    watchId = navigator.geolocation.watchPosition(
+        function (position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            latestLocation = { latitude, longitude };
+
+            coordinates.innerHTML =
+                "Latitude: " + latitude.toFixed(6) +
+                "<br>Longitude: " + longitude.toFixed(6);
+
+            updated.textContent =
+                "Last updated: " + new Date().toLocaleTimeString();
+
+            mapLink.href =
+                "https://www.google.com/maps?q=" +
+                latitude + "," + longitude;
+
+            statusText.textContent = "Location tracking is active.";
+        },
+        function (error) {
+            watchId = null;
+
+            const messages = {
+                1: "Location permission was denied. Allow it in browser settings.",
+                2: "Your location is currently unavailable. Check GPS or internet.",
+                3: "Location request timed out. Please try again."
+            };
+
+            statusText.textContent =
+                messages[error.code] || "Could not get your location.";
+        },
+        {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 15000
+        }
+    );
+});
+
+document.getElementById("stopButton").addEventListener("click", function () {
+    if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+    }
+
+    statusText.textContent = "Location tracking is stopped.";
+});
+
+document.getElementById("shareButton").addEventListener("click", function () {
+    if (!latestLocation) {
+        alert("Start location tracking first.");
+        return;
+    }
+
+    const link = "https://www.google.com/maps?q=" +
+        latestLocation.latitude + "," + latestLocation.longitude;
+
+    const message = "My current location: " + link;
+
+    window.open(
+        "https://wa.me/?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+});
+
+</script>
+
+</body>
+</html>
