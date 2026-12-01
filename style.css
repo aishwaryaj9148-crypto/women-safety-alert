@@ -1,0 +1,126 @@
+
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff5fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #8e44ad, #e84393);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+/* Main content */
+main {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+/* Feature cards */
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    color: #a83279;
+    margin-bottom: 12px;
+}
+
+/* Buttons */
+button {
+    background-color: #8e44ad;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #732d91;
+}
+
+/* SOS button */
+#sosButton {
+    background-color: #e53935;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    font-size: 32px;
+    font-weight: bold;
+    display: block;
+    margin: 20px auto;
+    border: 6px solid #ffcccc;
+    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3);
+}
+
+#sosButton:hover {
+    background-color: #b71c1c;
+}
+
+/* Location result */
+#locationResult {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Helpline links */
+a {
+    color: #d63384;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Safety tips */
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+    background-color: #45204e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
