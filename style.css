@@ -1,5 +1,4 @@
 
-/* General page styling */
 * {
     margin: 0;
     padding: 0;
@@ -8,119 +7,181 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #fff5fa;
-    color: #333;
-    line-height: 1.6;
+    background: #faf7ff;
+    color: #30243b;
 }
 
-/* Header */
-header {
-    background: linear-gradient(135deg, #8e44ad, #e84393);
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-header h1 {
-    font-size: 30px;
-    margin-bottom: 5px;
-}
-
-/* Main content */
-main {
-    max-width: 850px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-/* Feature cards */
-section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 20px;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}
-
-section h2 {
-    color: #a83279;
-    margin-bottom: 12px;
-}
-
-/* Buttons */
-button {
-    background-color: #8e44ad;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #732d91;
-}
-
-/* SOS button */
-#sosButton {
-    background-color: #e53935;
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    font-size: 32px;
+.logo {
+    font-size: 28px;
     font-weight: bold;
-    display: block;
-    margin: 20px auto;
-    border: 6px solid #ffcccc;
-    box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3);
+    color: #8b3db5;
 }
 
-#sosButton:hover {
-    background-color: #b71c1c;
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
 }
 
-/* Location result */
-#locationResult {
-    margin-top: 15px;
-    overflow-wrap: anywhere;
-}
-
-/* Helpline links */
-a {
-    color: #d63384;
-    font-weight: bold;
+nav a {
+    color: #493454;
     text-decoration: none;
+    font-weight: bold;
 }
 
-/* Safety tips */
-ul {
-    padding-left: 22px;
+nav a:hover {
+    color: #a64ac9;
 }
 
-li {
-    margin-bottom: 8px;
+/* Homepage hero */
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(38, 15, 54, 0.88),
+            rgba(38, 15, 54, 0.25)
+        ),
+        url("women-empowerment-banner.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 570px;
+    color: white;
+}
+
+.tagline {
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #f3b5ff;
+}
+
+.hero-content p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #a64ac9;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Quote */
+.quote-section {
+    text-align: center;
+    padding: 55px 20px;
+    background: #f0e5fa;
+}
+
+.quote-section h2 {
+    color: #8137a4;
+    margin-bottom: 15px;
+}
+
+/* Features */
+.features {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 30px;
+    color: #8137a4;
+}
+
+.section-description {
+    margin: 12px 0 30px;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #493454;
+    box-shadow: 0 4px 15px rgba(70, 30, 90, 0.10);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(70, 30, 90, 0.16);
+}
+
+.feature-card h3 {
+    color: #913db4;
+    margin-bottom: 12px;
 }
 
 /* Footer */
 footer {
-    background-color: #45204e;
-    color: white;
     text-align: center;
-    padding: 20px;
+    padding: 25px;
+    background: #382044;
+    color: white;
+    line-height: 1.8;
 }
 
-/* Mobile responsive design */
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 25px;
+/* Mobile design */
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
     }
 
-    main {
-        padding: 12px;
+    nav {
+        justify-content: center;
+        gap: 15px;
     }
 
-    section {
-        padding: 20px;
+    .hero {
+        min-height: 430px;
+        padding: 40px 7%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
     }
 }
